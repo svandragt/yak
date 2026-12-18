@@ -1,5 +1,12 @@
 <?php
-defined( 'WP_HOME' ) || define( 'WP_HOME', 'https://' . $_SERVER['HTTP_HOST'] );
+if ( ! defined( 'WP_HOME' ) ) {
+	define(
+		'WP_HOME',
+		! empty( $_SERVER['HTTP_HOST'] )
+			? 'https://' . $_SERVER['HTTP_HOST']
+			: rtrim( getenv( 'DDEV_PRIMARY_URL' ) ?: 'https://localhost', '/' )
+	);
+}
 
 // Define path & url for plugins and themes.
 if ( ! defined( 'WP_CONTENT_DIR' ) ) {
