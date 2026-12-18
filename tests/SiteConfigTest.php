@@ -28,4 +28,15 @@ class SiteConfigTest extends TestCase
 
         $this->assertSame('https://alias.ddev.site', WP_HOME);
     }
+
+    public function test_cli_defaults_to_localhost_without_ddev(): void
+    {
+        unset($_SERVER['HTTP_HOST']);
+        putenv('DDEV_PRIMARY_URL');
+
+        require dirname(__DIR__) . '/wp-config-site.php';
+
+        $this->assertSame('https://localhost', WP_HOME);
+        $this->assertSame('https://localhost/content', WP_CONTENT_URL);
+    }
 }
