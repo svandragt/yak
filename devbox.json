@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
   "packages": [
     "wp-cli@latest",
-    "php82@latest"
+    "php83"
   ],
   "shell": {
     "init_hook": [
@@ -13,5 +13,8 @@
         "echo \"Error: no test specified\" && exit 1"
       ]
     }
+  },
+  "nixpkgs": {
+    "commit": "505a3d0ea1cff0c36bfe65abd7497257969d9071"
   }
 }

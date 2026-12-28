@@ -3,7 +3,7 @@ Yet Another best-practice WordPress local environment Kandidate.
 
 What's done beyond the default:
 
- * Uses PHP 8.2.
+ * Uses PHP 8.3.
  * Composer based project dependencies, with dependency patching.
  * WP installed under `wordpress/`.
  * `wp-content` available under `content/`.
